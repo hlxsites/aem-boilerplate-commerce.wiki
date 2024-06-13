@@ -105,8 +105,26 @@ https://experienceleague.adobe.com/docs/commerce-merchant-services/product-recom
 This section highlights the differences during the implementation phase compared to normal Edge Delivery projects.
 
 ### Project Kickoff
+* Start project from Commerce boilerplate
+    * Repository: [Edge Delivery + Commerce boilerplate](https://github.com/hlxsites/aem-boilerplate-commerce)
+    * This is a fork of the normal Edge Delivery boilerplate which includes additional code for Commerce
+* Setup content source
+    * For document-based authoring with SharePoint or Google Docs only
+    * Content is available as release artifact https://github.com/hlxsites/aem-boilerplate-commerce/releases
 
 ### CDN setup
+* Decide early which CDN to use. A popular option is Fastly, which is included with the Adobe Commerce license.
+* Ask on Slack for Detailed documentation is work in progress: [Adobe Commerce Fastly Configuration (WIP)](https://wiki.corp.adobe.com/pages/viewpage.action?pageId=3194246394)
+Configure a subdomain for development (e.g. [aem.customer.com](http://aem.customer.com/)).
+Setup Edge Delivery CDN configuration according to documentation.
+For cache invalidation, a Fastly API key is required. For Adobe Commerce customers this key can be requested via Adobe Commerce support team.
+Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
+Core GraphQL (e.g. https://customer-commerce/graphql → /graphql)
+Ensure proper CORS headers are sent, so the endpoint can be accessed from hlx.page, hlx.live and localhost:3000 hosts.
+Catalog Service production endpoint (e.g. https://catalog-service.adobe.io/graphql → /cs-graphql)
+Catalog Service sandbox endpoint (e.g. https://catalog-service-sandbox.adobe.io/graphql → /cs-graphql-sandbox)
+Product images coming from Adobe Commerce (e.g. /catalog/product/resized/200x200/3/_/3_1_1_12_2.jpeg)
+Additional paths required for Luma Bridge.
 
 ### Setup Commerce config
 
