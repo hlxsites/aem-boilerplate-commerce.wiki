@@ -179,9 +179,76 @@ This section highlights the differences during the implementation phase compared
 ## 3. Marketing Technology / SEO
 In addition to typical marketing technology stacks, Adobe Commerce sites usually use Adobe Client Data Layer to expose Commerce data and events. This data can be read by custom analytics implementations and should also be sent back to Adobe Commerce.
 
+### Commerce Instrumentation
+* For Live Search and Product Recommendation APIs to work correctly, it is required to collect and send user interaction events to Commerce.
+    * To power intelligent Adobe Sensei features like Intelligent Merchandizing for Live Search and to personalize product recommendations units.
+    * To populate the performance dashboard for Live Search and Product Recommendations which provide information like conversion metrics
+        * https://experienceleague.adobe.com/docs/commerce-merchant-services/product-recommendations/admin/workspace.html?lang=en
+        * https://experienceleague.adobe.com/docs/commerce-merchant-services/live-search/live-search-admin/performance.html?lang=en
+* The boilerplate includes [Adobe Client Data Layer](https://github.com/adobe/adobe-client-data-layer) by default.
+    * It uses a custom more lightweight version that is suitable to be loaded early in Edge Delivery. Please have a look at https://github.com/adobe/adobe-client-data-layer/pull/155
+    * To validate events, you can use https://github.com/adobe/adobe-client-data-layer/pull/156
+* Events written to ACDL need to comply a specific schema as defined by [Storefront Event SDK](https://github.com/adobe/commerce-events/tree/main/packages/storefront-events-sdk).
+* For performance considerations it is highly recommended to write events to ACDL directly without using the Events SDK.
+    * Dropins and widgets will send events to ACDL out of the box. But please double check the correctness of all these events.
+* Commerce events should be sent to Snowplow (owned by Adobe Commerce) to continuously learn from the data and improve recommendations and search results.
+    * The boilerplate loads [Storefront Events Collector](https://github.com/adobe/commerce-events/tree/main/packages/storefront-events-collector) in the delayed phase to automatically send those events.
+    * For the collector to work, please ensure that the configs file is properly populated with all configuration parameters. The configuration parameters are a mix between those that are required for Catalog Service access and some specific to data services. The easiest way to retrieve them is using the magento/module-data-services-graphql module which exposes an additional GraphQL.
+
+### Schema.org data (JSON-LD)
+* Please ensure that all Commerce pages (in particular PDP & PLP) add schema.org (JSON-LD) annotations to expose product data.
+* Make sure you cover at least the following types: WebSite, Product, AggregateRating, Rating, BreadcrumbList.
+* Compare to what data was available on the site before migrating to Edge Delivery.
+    * Note: Make sure that SKU's for all variants from products are also included
+    * Use: https://search.google.com/test/rich-results to test 
+    * The PDP dropin in the boilerplate contains an example for JSON-LD data.
+* If you are using Google Shopping features (e.g. products available on shopping.google.com), please consider schema.org annotations with critical priority. Invalid data will be flagged by Google which leads to a delisting of the customer's products and financial impact.
+
+### SEO Considerations
+* When PDPs have multiple URLs, please ensure to set a consistent canonical URL for each product.
+* Ensure that canonical URLs do not point to redirects (301).
+* Please provide access to Google Search Console / Google Merchant Center to the Adobe team so they can help detect issues after go-live.
+* Submit new sitemaps via the Search Console, as Google takes a while to detect new sitemaps.
+* If the site is using more than one sitemap, ensure that all sitemaps are referenced in robots.txt
+* **Important for multi store setups or stores supporting multiple locales:**
+    * Ensure a correct hreflang setup (see https://www.aem.live/developer/sitemap#specifying-the-primary-language-manually).
+        * You can validate sitemaps using https://technicalseo.com/tools/hreflang/
+    * Please ensure that the store code is part of the URL for every Catalog Service or Live Search request.
+        * This can be assured by proxying the Catalog Service endpoint through Fastly, e.g. [www.merchant.com/de/cs-graphql.](http://www.merchant.com/de/cs-graphql.)
+        * Alternatively you can also add a query parameter. This however does not work with dropins.
+        * This is required, as the Google Bot caches Catalog Service responses without considering headers. Not adding the store code to the URL might lead to wrong data being indexed by Google.
+* Ensure proper redirects are set up using the redirects sheet or via CDN:
+    * Fallbacks for any potential URL changes (e.g. product URLs or missing .html suffix)
+    * Redirects that are set up in Adobe Commerce.
+
 ## 4. Go Live
 Commerce projects usually require much more than a simple CDN switch to go-live. Please ensure the go-live activities are well defined and planned. Please also consider a rollback plan.
 
+### Go-Live Checklist
+* Please track tasks that have to be performed as part of the go-live. During the development phase of your project you will encounter tasks around migrating implementations that were done on a development or staging environment to production. It is essential to keep track of these changes, to make them reproducible on the production environment as part of the go-live activities.
+* We discourage scheduling a go-live shortly before the weekend, as the Adobe engineering team might have limited availability fix critical issues if they occur.
+* Please start your list with https://www.aem.live/docs/go-live-checklist. For Commerce sites, please put an increased priority on SEO topics.
+* Additionally, please also consider the following action items.
+    ```
+    * Switch to Catalog Service production endpoint (https://catalog-service.adobe.io/graphql)
+        * Ensure a production environment is configured in Service Connector (will result in a new environmentId).
+        * Sync production catalog to the new production environment.
+        * Create a new Commerce production API key pair and use public key as x-api-key value.
+        * Double check category IDs and make sure all category pages have a reference to the correct category.
+        * Update environmentId and x-api-key values in .helix/config.xlsx.
+        * Let the Catalog Service team know about the new production environment and go-live date.
+* Use production GraphQL endpoint ([yourproject.com/graphql](http://yourproject.com/graphql)). Needs to be changed in CDN.
+    * Make sure to also use this for all the Sidekick extensions and scripts (e.g. sitemap generation, image importer).
+* When using Adobe Commerce Fastly, request a new CDN purge token for Commerce production environment.
+    * Update in Sharepoint in .helix/config.xlsx file (authToken and serviceId). 
+* Verify / Update links for password reset e-mail to match EDS implementation in Commerce admin.
+* Verify configuration of integrations and payment providers (e.g. reCAPTCHA, Adyen, Bazaarvoice).
+    * Provide and configure production keys.
+    * Verify that the new domains / subdomains are allowlisted and potential backend webhooks are working.
+* Add robots.txt
+    * Block /drafts path on CDN to prevent any drafts to be publicly accessible on the production URL.
+* Ensure lighthouse score is green targeting to 100 score on every page (taking into account previous considerations mentioned on this document)
+    ```
 
 ## 5. Frequently Asked Questions
 
