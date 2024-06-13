@@ -114,17 +114,37 @@ This section highlights the differences during the implementation phase compared
 
 ### CDN setup
 * Decide early which CDN to use. A popular option is Fastly, which is included with the Adobe Commerce license.
-* Ask on Slack for Detailed documentation is work in progress: [Adobe Commerce Fastly Configuration (WIP)](https://wiki.corp.adobe.com/pages/viewpage.action?pageId=3194246394)
-Configure a subdomain for development (e.g. [aem.customer.com](http://aem.customer.com/)).
-Setup Edge Delivery CDN configuration according to documentation.
-For cache invalidation, a Fastly API key is required. For Adobe Commerce customers this key can be requested via Adobe Commerce support team.
-Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
-Core GraphQL (e.g. https://customer-commerce/graphql → /graphql)
-Ensure proper CORS headers are sent, so the endpoint can be accessed from hlx.page, hlx.live and localhost:3000 hosts.
-Catalog Service production endpoint (e.g. https://catalog-service.adobe.io/graphql → /cs-graphql)
-Catalog Service sandbox endpoint (e.g. https://catalog-service-sandbox.adobe.io/graphql → /cs-graphql-sandbox)
-Product images coming from Adobe Commerce (e.g. /catalog/product/resized/200x200/3/_/3_1_1_12_2.jpeg)
-Additional paths required for Luma Bridge.
+* Guidance on Fastly CDN configuration can be requested from the Adobe team via Slack. 
+* Configure a subdomain for development (e.g. [aem.customer.com](http://aem.customer.com/)).
+* Setup Edge Delivery CDN configuration according to documentation.
+   * For cache invalidation, a Fastly API key is required. This key can be requested from Adobe Commerce support team.
+* Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
+    * Core GraphQL (e.g. https://customer-commerce/graphql → /graphql)
+        * Ensure proper CORS headers are sent, so the endpoint can be accessed from hlx.page, hlx.live and localhost:3000 hosts.
+    * Catalog Service production endpoint (e.g. https://catalog-service.adobe.io/graphql → /cs-graphql)
+    * Catalog Service sandbox endpoint (e.g. https://catalog-service-sandbox.adobe.io/graphql → /cs-graphql-sandbox)
+    * Product images coming from Adobe Commerce (e.g. /catalog/product/resized/200x200/3/_/3_1_1_12_2.jpeg)
+    * Additional paths required for Luma Bridge.
+* Cache Validation
+    * It is fundamental that you validate that caching is working correctly. This should include requests with cookie headers and query parameters. 
+    * 
+        ```bash
+        curl -sI -H 'Fastly-Debug: 1' https://www.bulk.com/uk/ | grep x-cache
+ 
+        x-cache: MISS, HIT, HIT, HIT
+        x-cache-hits: 0, 16, 102, 1
+        ```
+    * x-cache values are read right to left, where the rightmost value represents the customer CDN (Commerce Fastly). This value should indicate a cache HIT.
+* Surrogate Key Validation
+    * The default Adobe Commerce Fastly configuration overwrites surrogate keys set by Edge Delivery.
+    * 
+        ```bash
+        curl -sI -H 'Fastly-Debug: 1' https://www.bulk.com/uk/ | grep surrogate-key
+ 
+        surrogate-key: main--bul-eds--thepixel 401e079ea9d66cbdc48fc9bcd3a958206ef36cd2affcd6b672178e7628f RKvjyvNRGjNtCHP3 401e079ea9d66cbdc48fc9bcd3a958206ef36cd2affcd6b672178e7628f_metadata main--bul-eds--thepixel_head
+        ```
+    * When correctly set, the surrogate keys should include at least two ref-repo-org references as indicated in the example above.
+
 
 ### Setup Commerce config
 
