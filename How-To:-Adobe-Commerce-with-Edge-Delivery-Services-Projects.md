@@ -145,12 +145,36 @@ This section highlights the differences during the implementation phase compared
         ```
     * When correctly set, the surrogate keys should include at least two ref-repo-org references as indicated in the example above.
 
-
 ### Setup Commerce config
+* In the starter content, you will find a configs.xlsx file in the root folder. This file is used to expose configuration parameters to the frontend blocks.
+* Update the configuration values with the customer specific Catalog Service header values.
+* Update the configuration values with the Core GraphQL endpoint that was configured as part of the CDN setup.
+* The required values are documented on https://experienceleague.adobe.com/developer/commerce/storefront/references/configurations/.
 
 ### Add Commerce dropins / widgets
+* Depending on the outcome of the discovery phase, you can add dropins and widgets to the project.
+* You can find the integration patterns for dropins and widgets as pull requests in the [Edge Delivery + Commerce repository](https://github.com/hlxsites/aem-boilerplate-commerce).
+    * The PLP/Search and autocomplete widgets can be fully customized. Feel free to create project specific forks.
+        * https://github.com/adobe/storefront-product-listing-page
+        * Please consider open PRs which might contain unmerged improvements for Edge Delivery.
+        * Please reach out to the Adobe team if you would like to use and customize the autocomplete widget.
+* The source code of dropins is internal. You can add them to your project as npm packages.
+    * `@dropins/storefront-cart`
+    * `@dropins/storefront-checkout`
+    * `@dropins/storefront-auth`
+    * `@dropins/storefront-order-confirmation`
+    * `@dropins/storefront-pdp`
+    * `@dropins/tools`
+    * It is recommended to use the documented extension patterns for the dropins. You can find the documentation at https://experienceleague.adobe.com/developer/commerce/storefront/product-details/pdp-introduction/.
+* If dropins and widgets cannot be used, please use the custom PDP and PLP/Search blocks that come with the Edge Delivery + Commerce boilerplate.
 
 ### Implement Commerce blocks
+* Compared to content blocks, blocks that enable Commerce functionality (e.g. minicart, product teaser, recommendations) can become quite complex.
+* Usage of a frontend framework can help with managing the complexity.
+    * In the boilerplate you can find examples of blocks that use a [buildless](https://preactjs.com/guide/v10/getting-started/#no-build-tools-route) version of [Preact](https://preactjs.com/) and [HTM](https://github.com/developit/htm).
+    * Only use it for blocks that require complex state management with different render states. Otherwise stick with plain JavaScript.
+    * Use existing blocks in Commerce boilerplate as reference (e.g. teaser and product recommendations).
+* If you want to use React, this is possible, but not recommended. React is usually too heavy (size + execution) to achieve perfect lighthouse scores.
 
 ## 3. Marketing Technology / SEO
 In addition to typical marketing technology stacks, Adobe Commerce sites usually use Adobe Client Data Layer to expose Commerce data and events. This data can be read by custom analytics implementations and should also be sent back to Adobe Commerce.
