@@ -237,17 +237,17 @@ Commerce projects usually require much more than a simple CDN switch to go-live.
         * Double check category IDs and make sure all category pages have a reference to the correct category.
         * Update environmentId and x-api-key values in .helix/config.xlsx.
         * Let the Catalog Service team know about the new production environment and go-live date.
-* Use production GraphQL endpoint ([yourproject.com/graphql](http://yourproject.com/graphql)). Needs to be changed in CDN.
-    * Make sure to also use this for all the Sidekick extensions and scripts (e.g. sitemap generation, image importer).
-* When using Adobe Commerce Fastly, request a new CDN purge token for Commerce production environment.
-    * Update in Sharepoint in .helix/config.xlsx file (authToken and serviceId). 
-* Verify / Update links for password reset e-mail to match EDS implementation in Commerce admin.
-* Verify configuration of integrations and payment providers (e.g. reCAPTCHA, Adyen, Bazaarvoice).
-    * Provide and configure production keys.
-    * Verify that the new domains / subdomains are allowlisted and potential backend webhooks are working.
-* Add robots.txt
-    * Block /drafts path on CDN to prevent any drafts to be publicly accessible on the production URL.
-* Ensure lighthouse score is green targeting to 100 score on every page (taking into account previous considerations mentioned on this document)
+    * Use production GraphQL endpoint yourproject.com/graphql. Needs to be changed in CDN.
+        * Make sure to also use this for all the Sidekick extensions and scripts (e.g. sitemap generation, image importer).
+    * When using Adobe Commerce Fastly, request a new CDN purge token for Commerce production environment.
+        * Update in Sharepoint in .helix/config.xlsx file (authToken and serviceId). 
+    * Verify / Update links for password reset e-mail to match EDS implementation in Commerce admin.
+    * Verify configuration of integrations and payment providers (e.g. reCAPTCHA, Adyen, Bazaarvoice).
+        * Provide and configure production keys.
+        * Verify that the new domains / subdomains are allowlisted and potential backend webhooks are working.
+    * Add robots.txt
+        * Block /drafts path on CDN to prevent any drafts to be publicly accessible on the production URL.
+    * Ensure lighthouse score is green targeting to 100 score on every page (taking into account previous considerations mentioned on this document)
     ```
 
 ## 5. Frequently Asked Questions
