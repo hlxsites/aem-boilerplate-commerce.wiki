@@ -58,8 +58,8 @@ https://experienceleague.adobe.com/docs/commerce-merchant-services/product-recom
 * **Caution:** When using a single Adobe Commerce environment for multiple stores and only a single store should be migrated to Edge Delivery, please raise this with the Adobe team on Slack to ensure Live Search is activated without disabling Elasticsearch which should continue to drive the search of the other stores.
 
 ### Validate Data Export
-* Data sync progress can be validated self-service through the Data Management Dashboards for each SaaS service. ([+info](https://experienceleague.adobe.com/docs/commerce-admin/systems/data-transfer/data-dashboard.html?lang=en))
-* Use GraphQL to validate that all products were synchronized and product lookup and search are working. See [GQL queries](https://developer.adobe.com/commerce/services/graphql/catalog-service/products/) and [Postman sample collection](https://github.com/magento/adobe-commerce-catalog-service) for queries. 
+* Data sync progress can be validated self-service through the Data Management Dashboards for each SaaS service. ([info](https://experienceleague.adobe.com/docs/commerce-admin/systems/data-transfer/data-dashboard.html?lang=en))
+* Use GraphQL to validate that all products were synchronized and product lookup and search are working. See [GraphQL queries](https://developer.adobe.com/commerce/services/graphql/catalog-service/products/) and [Postman sample collection](https://github.com/magento/adobe-commerce-catalog-service) for queries. 
 * For more complex catalogs, reach out to the Adobe team on Slack to validate that the exported data is correct. This might require you to provide a database dump or direct access.
 * Please also reach out to the Adobe team if you encounter any currently un-supported use cases, so that they can be enabled in the future.
 
