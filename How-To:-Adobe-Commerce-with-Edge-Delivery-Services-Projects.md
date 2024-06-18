@@ -116,6 +116,7 @@ This section highlights the differences during the implementation phase compared
 * Decide early which CDN to use. A popular option is Fastly, which is included with the Adobe Commerce license.
 * Guidance on Fastly CDN configuration can be requested from the Adobe team via Slack. 
 * Configure a subdomain for development (e.g. [aem.customer.com](http://aem.customer.com/)).
+   * Please ensure that this site is not crawl-able by search engines (e.g. via robots.txt).
 * Setup Edge Delivery CDN configuration according to documentation.
    * For cache invalidation, a Fastly API key is required. This key can be requested from Adobe Commerce support team.
 * Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
