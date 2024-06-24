@@ -42,7 +42,7 @@ so always install LS as well
         * Product Recommendations
             * Provides data for product recommendations for the current shopper context.
             * Surfaced on storefronts as "units" such as "Customers who viewed this product also viewed" and can be placed in several areas of the site. Configured in Adobe Commerce admin.
-* Please schedule a discovery session with the Adobe team to share insights on how your catalog is structured. Please assess if the catalog structure is compatible with the services.
+* **Please schedule a discovery session with the Adobe team to share insights on how your catalog is structured. Please assess if the catalog structure is compatible with the services.**
 * Setup Catalog Service, Live Search and PREX according to the documentation.
     * It is recommended to start with a dedicated Adobe Commerce environment (e.g. staging) that is used during the development phase.
     * (Recommended) Install Live Search package (as it includes Catalog Service): https://experienceleague.adobe.com/docs/commerce-merchant-services/live-search/onboard/install.html?lang=en
@@ -58,7 +58,9 @@ https://experienceleague.adobe.com/docs/commerce-merchant-services/product-recom
 * **Caution:** When using a single Adobe Commerce environment for multiple stores and only a single store should be migrated to Edge Delivery, please raise this with the Adobe team on Slack to ensure Live Search is activated without disabling Elasticsearch which should continue to drive the search of the other stores.
 
 ### Validate Data Export
-* Data sync progress can be validated self-service through the Data Management Dashboards for each SaaS service. ([info](https://experienceleague.adobe.com/docs/commerce-admin/systems/data-transfer/data-dashboard.html?lang=en))
+* Data sync progress can be validated self-service through the Data Management Dashboards for each SaaS service.
+    * [SaaS Data Export Guide](https://experienceleague.adobe.com/en/docs/commerce-merchant-services/saas-data-export/overview) (+troubleshooting)
+    * [Data Management Dashboard](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-dashboard)
 * Use GraphQL to validate that all products were synchronized and product lookup and search are working. See [GraphQL queries](https://developer.adobe.com/commerce/services/graphql/catalog-service/products/) and [Postman sample collection](https://github.com/magento/adobe-commerce-catalog-service) for queries. 
 * For more complex catalogs, reach out to the Adobe team on Slack to validate that the exported data is correct. This might require you to provide a database dump or direct access.
 * Please also reach out to the Adobe team if you encounter any currently un-supported use cases, so that they can be enabled in the future.
@@ -116,9 +118,10 @@ This section highlights the differences during the implementation phase compared
 * Decide early which CDN to use. A popular option is Fastly, which is included with the Adobe Commerce license.
 * Guidance on Fastly CDN configuration can be requested from the Adobe team via Slack. 
 * Configure a subdomain for development (e.g. [aem.customer.com](http://aem.customer.com/)).
-   * Please ensure that this site is not crawl-able by search engines (e.g. via robots.txt).
+   * **Please ensure that this site is not crawl-able by search engines (e.g. via robots.txt).**
 * Setup Edge Delivery CDN configuration according to documentation.
    * For cache invalidation, a Fastly API key is required. This key can be requested from Adobe Commerce support team.
+   * Ensure compression (e.g. gzip) is correctly working.
 * Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
     * Core GraphQL (e.g. https://customer-commerce/graphql → /graphql)
         * Ensure proper CORS headers are sent, so the endpoint can be accessed from hlx.page, hlx.live and localhost:3000 hosts.
@@ -207,7 +210,7 @@ In addition to typical marketing technology stacks, Adobe Commerce sites usually
 
 ### SEO Considerations
 * When PDPs have multiple URLs, please ensure to set a consistent canonical URL for each product.
-* Ensure that canonical URLs do not point to redirects (301).
+* **Ensure that canonical URLs do not point to redirects (301).**
 * Please provide access to Google Search Console / Google Merchant Center to the Adobe team so they can help detect issues after go-live.
 * Submit new sitemaps via the Search Console, as Google takes a while to detect new sitemaps.
 * If the site is using more than one sitemap, ensure that all sitemaps are referenced in robots.txt
