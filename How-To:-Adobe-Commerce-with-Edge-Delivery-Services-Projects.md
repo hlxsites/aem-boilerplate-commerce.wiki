@@ -125,8 +125,10 @@ This section highlights the differences during the implementation phase compared
 * Proxy certain paths back to Adobe Commerce. This is specific to the project, but generally you should at least proxy the following paths:
     * Core GraphQL (e.g. https://customer-commerce/graphql → /graphql)
         * Ensure proper CORS headers are sent, so the endpoint can be accessed from hlx.page, hlx.live and localhost:3000 hosts.
-    * Catalog Service production endpoint (e.g. https://catalog-service.adobe.io/graphql → /cs-graphql)
-    * Catalog Service sandbox endpoint (e.g. https://catalog-service-sandbox.adobe.io/graphql → /cs-graphql-sandbox)
+    * Catalog Service / LiveSearch endpoints
+        * Production: https://catalog-service.adobe.io/graphql → /cs-graphql
+        * Sandbox: https://catalog-service-sandbox.adobe.io/graphql → /cs-graphql-sandbox
+        * Please ensure to remove all cookies from requests as Catalog Service has a relatively small HTTP header limit
     * Product images coming from Adobe Commerce (e.g. /catalog/product/resized/200x200/3/_/3_1_1_12_2.jpeg)
     * Additional paths required for Luma Bridge.
 * Cache Validation
