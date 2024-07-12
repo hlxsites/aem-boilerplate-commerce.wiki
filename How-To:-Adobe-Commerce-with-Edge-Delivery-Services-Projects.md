@@ -210,6 +210,28 @@ In addition to typical marketing technology stacks, Adobe Commerce sites usually
     * The PDP dropin in the boilerplate contains an example for JSON-LD data.
 * If you are using Google Shopping features (e.g. products available on shopping.google.com), please consider schema.org annotations with critical priority. Invalid data will be flagged by Google which leads to a delisting of the customer's products and financial impact.
 
+### Meta data & Social Media
+
+* Please ensure that all pages including catalog pages (PDP & PLP) the following data set and verified:
+    * Document title via title tag
+    * Metadata via meta tags
+        * `title`
+        * `description`
+        * `keywords`
+        * `og:type`
+        * `og:title`
+        * `og:description`
+        * `og:url`
+        * `og:image`
+        * `og:image:secure_url`
+        * `og:product:price:amount`
+        * `og:product:price:currency`
+        * `twitter:card`
+        * `twitter:title`
+        * `twitter:image`
+* While Google is fine with metadata set via client-side JavaScript, these will be ignored by other social media platforms like Facebook or Twitter/X. For these platforms, metadata needs to server-side rendered.
+* Please leverage the [bulk metadata](https://www.aem.live/docs/bulk-metadata) feature for this and create the metadata sheet in an automated way, for example using [this](https://github.com/hlxsites/aem-boilerplate-commerce/pull/72) script. Alternatively the usage of an edge worker is also possible.
+
 ### SEO Considerations
 * When PDPs have multiple URLs, please ensure to set a consistent canonical URL for each product.
 * **Ensure that canonical URLs do not point to redirects (301).**
