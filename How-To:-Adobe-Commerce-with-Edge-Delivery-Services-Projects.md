@@ -278,12 +278,13 @@ Commerce projects usually require much more than a simple CDN switch to go-live.
 ## 5. Frequently Asked Questions
 
 ### 1. Where can I find documentation on Edge Delivery Storefront?
-    * [Documentation Storefront / Dropin](https://experienceleague.adobe.com/developer/commerce/storefront/)
-    * [Documentation Catalog Service](https://experienceleague.adobe.com/en/docs/commerce-merchant-services/catalog-service/guide-overview)
-    * [Documentation Live Search](https://experienceleague.adobe.com/en/docs/commerce-merchant-services/live-search/overview)
-    * [[AEM Gems] Building Storefronts on Edge Delivery Services with Adobe Commerce](https://experienceleaguecommunities.adobe.com/t5/adobe-experience-manager/aem-gems-building-storefronts-on-edge-delivery-services-with/m-p/652692)
-    * [[AdaptTo] Build Super Fast Storefront Experiences with Edge Delivery Services and Adobe Commerce](https://adapt.to/2023/schedule/build-super-fast-storefront-experiences-with-edge-delivery-services-and-adobe-commerce)
-    * [[Summit 2024] Commerce Lab Workbook](https://bit.ly/L445-workbook)
+
+* [Documentation Storefront / Dropin](https://experienceleague.adobe.com/developer/commerce/storefront/)
+* [Documentation Catalog Service](https://experienceleague.adobe.com/en/docs/commerce-merchant-services/catalog-service/guide-overview)
+* [Documentation Live Search](https://experienceleague.adobe.com/en/docs/commerce-merchant-services/live-search/overview)
+* [[AEM Gems] Building Storefronts on Edge Delivery Services with Adobe Commerce](https://experienceleaguecommunities.adobe.com/t5/adobe-experience-manager/aem-gems-building-storefronts-on-edge-delivery-services-with/m-p/652692)
+* [[AdaptTo] Build Super Fast Storefront Experiences with Edge Delivery Services and Adobe Commerce](https://adapt.to/2023/schedule/build-super-fast-storefront-experiences-with-edge-delivery-services-and-adobe-commerce)
+* [[Summit 2024] Commerce Lab Workbook](https://bit.ly/L445-workbook)
 
 ### 2. Catalog Service / Live Search are missing data or the data is corrupted.
 Please contact Adobe Commerce customer support to get your data space wiped / cleared. This will basically delete all data within Catalog Service / Live Search for a specific environment ID. Please be careful to not wipe any data space required for production.
