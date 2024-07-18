@@ -226,9 +226,6 @@ In addition to typical marketing technology stacks, Adobe Commerce sites usually
         * `og:image:secure_url`
         * `og:product:price:amount`
         * `og:product:price:currency`
-        * `twitter:card`
-        * `twitter:title`
-        * `twitter:image`
 * While Google is fine with metadata set via client-side JavaScript, these will be ignored by other social media platforms like Facebook or Twitter/X. For these platforms, metadata needs to server-side rendered.
 * Please leverage the [bulk metadata](https://www.aem.live/docs/bulk-metadata) feature for this and create the metadata sheet in an automated way, for example using [this](https://github.com/hlxsites/aem-boilerplate-commerce/pull/72) script. Alternatively the usage of an edge worker is also possible.
 
