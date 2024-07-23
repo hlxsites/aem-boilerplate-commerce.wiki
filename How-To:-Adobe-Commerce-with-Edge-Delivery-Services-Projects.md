@@ -215,7 +215,6 @@ In addition to typical marketing technology stacks, Adobe Commerce sites usually
 * Please ensure that all pages including catalog pages (PDP & PLP) the following data set and verified:
     * Document title via title tag
     * Metadata via meta tags
-        * `title`
         * `description`
         * `keywords`
         * `og:type`
