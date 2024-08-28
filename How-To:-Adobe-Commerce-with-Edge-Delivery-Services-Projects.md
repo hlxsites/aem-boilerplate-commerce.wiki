@@ -162,8 +162,9 @@ This section highlights the differences during the implementation phase compared
 * You can find the integration patterns for dropins and widgets as pull requests in the [Edge Delivery + Commerce repository](https://github.com/hlxsites/aem-boilerplate-commerce).
     * The PLP/Search and autocomplete widgets can be fully customized. Feel free to create project specific forks.
         * https://github.com/adobe/storefront-product-listing-page
+            * Boilerplate uses the following fork with more optimizations: https://github.com/herzog31/storefront-product-listing-page
+        * https://github.com/adobe/storefront-search-as-you-type
         * Please consider open PRs which might contain unmerged improvements for Edge Delivery.
-        * Please reach out to the Adobe team if you would like to use and customize the autocomplete widget.
 * The source code of dropins is internal. You can add them to your project as npm packages.
     * `@dropins/storefront-cart`
     * `@dropins/storefront-checkout`
